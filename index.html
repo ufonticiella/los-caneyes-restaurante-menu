@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Los Caneyes — Menú Digital</title>
+  <style>
+    :root {
+      --bg: #f8f4ed;
+      --card: #ffffff;
+      --primary: #5c3a21;      /* Madera taína */
+      --accent: #b85d2b;       /* Terracota */
+      --green: #3d5a3c;        /* Hoja tropical */
+      --text: #2a211b;
+      --muted: #6e5f54;
+      --border: #e6ddd2;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #3e2615 100%);
+      color: #fff;
+      padding: 28px 18px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lang-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248, 244, 237, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-wrap button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+
+    .nav-wrap button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 18px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(92,58,33,0.05);
+    }
+
+    .item-info h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .item-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e9f2e8;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 24px 16px 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
+    <h1>Los Caneyes</h1>
+    <p id="subtitle">Cocina Criolla & Tradición Cubana · Santa Clara</p>
+  </header>
+
+  <nav class="nav-wrap" id="catNav"></nav>
+
+  <main id="menuContainer"></main>
+
+  <footer id="footerText">
+    Precios expresados en CUP. Consulte disponibilidad y opciones sin gluten o vegetarianas con su camarero.
+  </footer>
+
+  <script>
+    let lang = 'es';
+    let activeCat = 'all';
+
+    const UI = {
+      es: {
+        subtitle: 'Cocina Criolla & Tradición Cubana · Santa Clara',
+        all: 'Todo',
+        footer: 'Precios expresados en CUP. Consulte disponibilidad y opciones sin gluten o vegetarianas con su camarero.',
+        btn: 'EN'
+      },
+      en: {
+        subtitle: 'Creole Cuisine & Cuban Tradition · Santa Clara',
+        all: 'All',
+        footer: 'Prices in CUP. Please ask your server about availability, gluten-free, or vegetarian options.',
+        btn: 'ES'
+      }
+    };
+
+    const MENU_DATA = [
+      {
+        id: 'entradas',
+        es: 'Entradas y Tapas',
+        en: 'Starters & Tapas',
+        items: [
+          {
+            es: { name: 'Ensalada Los Caneyes', desc: 'Vegetales frescos de estación con aderezo de la casa.' },
+            en: { name: 'Los Caneyes Salad', desc: 'Fresh seasonal vegetables with house dressing.' },
+            price: '$0.00',
+            tag: { es: 'Vegetariano', en: 'Vegetarian' }
+          },
+          {
+            es: { name: 'Croquetas de la Casa', desc: 'Crujientes por fuera, cremosas por dentro.' },
+            en: { name: 'House Croquettes', desc: 'Crispy outside, creamy inside.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Mariquitas con Mojo', desc: 'Finas lascas de plátano verde frito con mojo criollo.' },
+            en: { name: 'Plantain Chips with Mojo', desc: 'Crispy green plantain chips served with garlic mojo.' },
+            price: '$0.00',
+            tag: { es: 'Vegano', en: 'Vegan' }
+          }
+        ]
+      },
+      {
+        id: 'principales',
+        es: 'Platos Fuertes',
+        en: 'Main Courses',
+        items: [
+          {
+            es: { name: 'Cerdo Asado Criollo', desc: 'Marinado tradicional a fuego lento con guarnición del día.' },
+            en: { name: 'Cuban Roast Pork', desc: 'Slow-roasted traditional pork with side of the day.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Ropa Vieja', desc: 'Carne desmenuzada en salsa criolla de tomate y especias.' },
+            en: { name: 'Ropa Vieja', desc: 'Shredded beef in classic Cuban tomato and pepper sauce.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Pollo al Estilo de la Casa', desc: 'Asado en su jugo con limón, ajo y hierbas aromáticas.' },
+            en: { name: 'House-Style Chicken', desc: 'Roasted in its juices with lime, garlic, and herbs.' },
+            price: '$0.00'
+          }
+        ]
+      },
+      {
+        id: 'guarniciones',
+        es: 'Guarniciones',
+        en: 'Sides',
+        items: [
+          {
+            es: { name: 'Arroz Congrí / Moro', desc: 'Arroz y frijoles negros cocinados al estilo tradicional.' },
+            en: { name: 'Congri Rice', desc: 'Traditional rice and black beans.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Viandas con Mojo', desc: 'Yuca o malanga hervida con mojo de ajo y cebolla.' },
+            en: { name: 'Boiled Root Vegetables', desc: 'Yuca or malanga topped with garlic-onion mojo.' },
+            price: '$0.00'
+          }
+        ]
+      },
+      {
+        id: 'postres',
+        es: 'Postres',
+        en: 'Desserts',
+        items: [
+          {
+            es: { name: 'Flan de la Casa', desc: 'Caramelo suave y toque cítrico natural.' },
+            en: { name: 'House Caramel Flan', desc: 'Silky custard with smooth caramel.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Casquitos de Guayaba', desc: 'En almíbar ligero, acompañado con queso.' },
+            en: { name: 'Guava Shells', desc: 'In light syrup, served with cheese.' },
+            price: '$0.00'
+          }
+        ]
+      },
+      {
+        id: 'bebidas',
+        es: 'Bebidas y Coctelería',
+        en: 'Drinks & Cocktails',
+        items: [
+          {
+            es: { name: 'Mojito Tradicional', desc: 'Hierbabuena fresca, limón, azúcar, ron blanco y soda.' },
+            en: { name: 'Classic Mojito', desc: 'Fresh mint, lime, sugar, white rum, and soda.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Jugo Natural de Temporada', desc: 'Elaborado al momento con frutas frescas.' },
+            en: { name: 'Fresh Seasonal Juice', desc: 'Made to order with fresh local fruits.' },
+            price: '$0.00'
+          },
+          {
+            es: { name: 'Café Expreso Cubano', desc: 'Fuerte y aromático.' },
+            en: { name: 'Cuban Espresso', desc: 'Rich and aromatic.' },
+            price: '$0.00'
+          }
+        ]
+      }
+    ];
+
+    function toggleLang() {
+      lang = lang === 'es' ? 'en' : 'es';
+      render();
+    }
+
+    function setCat(catId) {
+      activeCat = catId;
+      render();
+    }
+
+    function render() {
+      document.getElementById('langBtn').textContent = UI[lang].btn;
+      document.getElementById('subtitle').textContent = UI[lang].subtitle;
+      document.getElementById('footerText').textContent = UI[lang].footer;
+
+      const nav = document.getElementById('catNav');
+      nav.innerHTML = `<button class="${activeCat === 'all' ? 'active' : ''}" onclick="setCat('all')">${UI[lang].all}</button>` +
+        MENU_DATA.map(c =>
+          `<button class="${activeCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c[lang]}</button>`
+        ).join('');
+
+      const container = document.getElementById('menuContainer');
+      const cats = activeCat === 'all' ? MENU_DATA : MENU_DATA.filter(c => c.id === activeCat);
+
+      container.innerHTML = cats.map(c => `
+        <section>
+          <h2 class="section-title">${c[lang]}</h2>
+          ${c.items.map(item => `
+            <div class="card">
+              <div class="item-info">
+                <h3>${item[lang].name}</h3>
+                <p>${item[lang].desc}</p>
+                ${item.tag ? `<span class="badge">${item.tag[lang]}</span>` : ''}
+              </div>
+              <div class="price">${item.price}</div>
+            </div>
+          `).join('')}
+        </section>
+      `).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
