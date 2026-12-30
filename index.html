@@ -4,143 +4,163 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Restaurante Los Caneyes — Menú Digital</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <style>
     :root {
       --bg: #f8f4ed;
-      --card: #ffffff;
-      --primary: #5c3a21;      /* Madera taína */
-      --accent: #b85d2b;       /* Terracota */
-      --green: #3d5a3c;        /* Hoja tropical */
+      --primary: #5c3a21;
+      --accent: #b85d2b;
+      --green: #3d5a3c;
       --text: #2a211b;
       --muted: #6e5f54;
       --border: #e6ddd2;
-      --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding-bottom: 40px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, #3e2615 100%);
-      color: #fff;
-      padding: 28px 18px 22px;
-      text-align: center;
       position: relative;
     }
 
+    .navbar-caneyes {
+      background: linear-gradient(135deg, var(--primary) 0%, #3e2615 100%);
+    }
+
+    .navbar-caneyes .navbar-brand {
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar-caneyes .navbar-brand:hover,
+    .navbar-caneyes .navbar-brand:focus {
+      color: #fff;
+    }
+
+    .navbar-caneyes .nav-link {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem !important;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .navbar-caneyes .nav-link:hover,
+    .navbar-caneyes .nav-link:focus {
+      color: #fff;
+      background: rgba(255,255,255,0.14);
+    }
+
+    .navbar-caneyes .nav-link.active {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .navbar-caneyes .dropdown-menu {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(92,58,33,0.15);
+      padding: 0.4rem;
+    }
+
+    .navbar-caneyes .dropdown-item {
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+    }
+
+    .navbar-caneyes .dropdown-item:hover,
+    .navbar-caneyes .dropdown-item:focus {
+      background: #f3ebe1;
+      color: var(--accent);
+    }
+
+    .navbar-caneyes .dropdown-item.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .navbar-caneyes .navbar-toggler {
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .navbar-caneyes .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
     .lang-toggle {
-      position: absolute;
-      top: 14px;
-      right: 14px;
       background: rgba(255,255,255,0.16);
       border: 1px solid rgba(255,255,255,0.35);
       color: #fff;
-      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
     }
 
-    header h1 {
-      font-size: 1.65rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    header p {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(248, 244, 237, 0.96);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      overflow-x: auto;
-      white-space: nowrap;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .nav-wrap button {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-right: 8px;
-      cursor: pointer;
-    }
-
-    .nav-wrap button.active {
-      background: var(--accent);
+    .lang-toggle:hover {
+      background: rgba(255,255,255,0.28);
       color: #fff;
-      border-color: var(--accent);
     }
 
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 14px;
+    .subtitle-bar {
+      background: #3e2615;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
     }
 
     .section-title {
-      font-size: 1.15rem;
       color: var(--primary);
-      margin: 18px 0 10px;
-      padding-bottom: 6px;
       border-bottom: 2px solid var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      padding-bottom: 0.4rem;
+      font-size: 1.15rem;
+      scroll-margin-top: 90px;
     }
 
-    .card {
-      background: var(--card);
+    .group-title {
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.6rem;
+      scroll-margin-top: 90px;
+    }
+
+    .menu-card {
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 15px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      border-radius: 14px;
       box-shadow: 0 2px 6px rgba(92,58,33,0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .item-info h3 {
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(92,58,33,0.10);
+    }
+
+    .item-name {
       font-size: 1rem;
+      font-weight: 600;
       color: var(--text);
-      margin-bottom: 3px;
     }
 
-    .item-info p {
+    .item-desc {
       font-size: 0.85rem;
       color: var(--muted);
-    }
-
-    .badge {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #e9f2e8;
-      color: var(--green);
-      font-weight: 600;
     }
 
     .price {
@@ -150,35 +170,65 @@
       white-space: nowrap;
     }
 
+    .badge-veg {
+      background: #e9f2e8;
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
     footer {
-      text-align: center;
-      font-size: 0.8rem;
       color: var(--muted);
-      padding: 24px 16px 10px;
-      max-width: 680px;
-      margin: 0 auto;
+      font-size: 0.8rem;
     }
   </style>
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -60%" data-bs-smooth-scroll="true" tabindex="0">
 
-  <header>
-    <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
-    <h1>Los Caneyes</h1>
-    <p id="subtitle">Cocina Criolla & Tradición Cubana · Santa Clara</p>
-  </header>
+  <!-- Navbar principal -->
+  <nav class="navbar navbar-expand-lg navbar-caneyes sticky-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="#top">Los Caneyes</a>
 
-  <nav class="nav-wrap" id="catNav"></nav>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="btn lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
 
-  <main id="menuContainer"></main>
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-1" id="catNav"></ul>
+      </div>
+    </div>
+  </nav>
 
-  <footer id="footerText">
-    Precios expresados en CUP. Consulte disponibilidad y opciones sin gluten o vegetarianas con su camarero.
+  <!-- Subtitle bar -->
+  <div class="subtitle-bar py-2 text-center" id="top">
+    <div class="container">
+      <span id="subtitle">Cocina Criolla & Tradición Cubana · Santa Clara</span>
+    </div>
+  </div>
+
+  <!-- Contenido del menú -->
+  <main class="container py-3" style="max-width: 720px;">
+    <div id="menuContainer"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="container text-center py-4" style="max-width: 720px;">
+    <p class="mb-0" id="footerText">
+      Precios expresados en CUP. Consulte disponibilidad y opciones sin gluten o vegetarianas con su camarero.
+    </p>
   </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
     let lang = 'es';
     let activeCat = 'all';
+    let activeGroup = null;
 
     const UI = {
       es: {
@@ -280,21 +330,152 @@
         id: 'bebidas',
         es: 'Bebidas y Coctelería',
         en: 'Drinks & Cocktails',
-        items: [
+        groups: [
           {
-            es: { name: 'Mojito Tradicional', desc: 'Hierbabuena fresca, limón, azúcar, ron blanco y soda.' },
-            en: { name: 'Classic Mojito', desc: 'Fresh mint, lime, sugar, white rum, and soda.' },
-            price: '$0.00'
+            id: 'sin-alcohol',
+            es: 'Bebidas sin Alcohol',
+            en: 'Non-Alcoholic Drinks',
+            items: [
+              { es: { name: 'Agua Natural 330 ml', desc: '' }, en: { name: 'Natural Water 330 ml', desc: '' }, price: '$500.00' },
+              { es: { name: 'Agua Ciego Montero', desc: '' }, en: { name: 'Ciego Montero Water', desc: '' }, price: '$1,000.00' },
+              { es: { name: 'Jugos 200 ml', desc: '' }, en: { name: 'Juices 200 ml', desc: '' }, price: '$1,000.00' },
+              { es: { name: 'Refresco de Lata', desc: '' }, en: { name: 'Canned Soda', desc: '' }, price: '$1,000.00' },
+              { es: { name: 'Malta Bucanero', desc: '' }, en: { name: 'Bucanero Malt', desc: '' }, price: '$1,500.00' },
+              { es: { name: 'Red Bull', desc: '' }, en: { name: 'Red Bull', desc: '' }, price: '$2,500.00' }
+            ]
           },
           {
-            es: { name: 'Jugo Natural de Temporada', desc: 'Elaborado al momento con frutas frescas.' },
-            en: { name: 'Fresh Seasonal Juice', desc: 'Made to order with fresh local fruits.' },
-            price: '$0.00'
+            id: 'cervezas',
+            es: 'Cervezas',
+            en: 'Beers',
+            items: [
+              { es: { name: 'Cristal', desc: '' }, en: { name: 'Cristal', desc: '' }, price: '$1,600.00' },
+              { es: { name: 'Cerveza Estela', desc: '' }, en: { name: 'Estela Beer', desc: '' }, price: '$2,500.00' },
+              { es: { name: 'Jarra de Cerveza', desc: '' }, en: { name: 'Beer Pitcher', desc: '' }, price: '$7,000.00' }
+            ]
           },
           {
-            es: { name: 'Café Expreso Cubano', desc: 'Fuerte y aromático.' },
-            en: { name: 'Cuban Espresso', desc: 'Rich and aromatic.' },
-            price: '$0.00'
+            id: 'vinos',
+            es: 'Vinos y Cavas',
+            en: 'Wines & Cavas',
+            items: [
+              { es: { name: 'Vino Blanco Freye', desc: '' }, en: { name: 'Freye White Wine', desc: '' }, price: '$12,000.00' },
+              { es: { name: 'Vino Tinto Conde Lagariño', desc: '' }, en: { name: 'Conde Lagariño Red Wine', desc: '' }, price: '$15,000.00' },
+              { es: { name: 'Vino Tinto Mil Ríos', desc: '' }, en: { name: 'Mil Ríos Red Wine', desc: '' }, price: '$15,000.00' },
+              { es: { name: 'Cava Castell Blanc', desc: '' }, en: { name: 'Castell Blanc Cava', desc: '' }, price: '$15,000.00' },
+              { es: { name: 'Cava Valformosa ICE', desc: '' }, en: { name: 'Valformosa ICE Cava', desc: '' }, price: '$15,000.00' }
+            ]
+          },
+          {
+            id: 'rones',
+            es: 'Rones',
+            en: 'Rums',
+            items: [
+              { es: { name: 'Santiago 8 años', desc: '' }, en: { name: 'Santiago 8 Years', desc: '' }, price: '$30,000.00' },
+              { es: { name: 'Havana Club 7 años', desc: '' }, en: { name: 'Havana Club 7 Years', desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Pacto Navio', desc: '' }, en: { name: 'Pacto Navio', desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Santiago 11 años', desc: '' }, en: { name: 'Santiago 11 Years', desc: '' }, price: '$50,000.00' },
+              { es: { name: 'Santiago 12 años', desc: '' }, en: { name: 'Santiago 12 Years', desc: '' }, price: '$80,000.00' },
+              { es: { name: 'Havana Club Selección de Maestros', desc: '' }, en: { name: 'Havana Club Selección de Maestros', desc: '' }, price: '$100,000.00' },
+              { es: { name: 'Cubay Carta Blanca 1860', desc: '' }, en: { name: 'Cubay Carta Blanca 1860', desc: '' }, price: '$180,000.00' },
+              { es: { name: 'Cubay Extra Añejo', desc: '' }, en: { name: 'Cubay Extra Añejo', desc: '' }, price: '$180,000.00' },
+              { es: { name: 'Havana Club 15 años', desc: '' }, en: { name: 'Havana Club 15 Years', desc: '' }, price: '$220,000.00' }
+            ]
+          },
+          {
+            id: 'whiskies',
+            es: 'Whiskies y Balancines',
+            en: 'Whiskies & Balancines',
+            items: [
+              { es: { name: 'Jameson Black Barrel 700 ml', desc: '' }, en: { name: 'Jameson Black Barrel 700 ml', desc: '' }, price: '$5,000.00' },
+              { es: { name: 'Glen Morgan', desc: '' }, en: { name: 'Glen Morgan', desc: '' }, price: '$20,000.00' },
+              { es: { name: 'Glen Silver 700 ml', desc: '' }, en: { name: 'Glen Silver 700 ml', desc: '' }, price: '$25,000.00' },
+              { es: { name: "Ballantine's", desc: '' }, en: { name: "Ballantine's", desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Glen Silver 1 L', desc: '' }, en: { name: 'Glen Silver 1 L', desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Glen Silver 8 años', desc: '' }, en: { name: 'Glen Silver 8 Years', desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Red Label 750 ml', desc: '' }, en: { name: 'Red Label 750 ml', desc: '' }, price: '$40,000.00' },
+              { es: { name: "Ballantine's 10 años", desc: '' }, en: { name: "Ballantine's 10 Years", desc: '' }, price: '$50,000.00' },
+              { es: { name: 'Glenlivet', desc: '' }, en: { name: 'Glenlivet', desc: '' }, price: '$60,000.00' },
+              { es: { name: 'Jameson', desc: '' }, en: { name: 'Jameson', desc: '' }, price: '$60,000.00' },
+              { es: { name: 'Red Label 1 L', desc: '' }, en: { name: 'Red Label 1 L', desc: '' }, price: '$60,000.00' },
+              { es: { name: 'Black Label', desc: '' }, en: { name: 'Black Label', desc: '' }, price: '$80,000.00' },
+              { es: { name: 'Chivas Regal 12 años', desc: '' }, en: { name: 'Chivas Regal 12 Years', desc: '' }, price: '$80,000.00' },
+              { es: { name: "Buchanan's Deluxe", desc: '' }, en: { name: "Buchanan's Deluxe", desc: '' }, price: '$90,000.00' },
+              { es: { name: 'Double Black', desc: '' }, en: { name: 'Double Black', desc: '' }, price: '$90,000.00' },
+              { es: { name: 'Gold Label', desc: '' }, en: { name: 'Gold Label', desc: '' }, price: '$130,000.00' },
+              { es: { name: 'Glenlivet 18 años', desc: '' }, en: { name: 'Glenlivet 18 Years', desc: '' }, price: '$170,000.00' },
+              { es: { name: "Buchanan's 18 años", desc: '' }, en: { name: "Buchanan's 18 Years", desc: '' }, price: '$200,000.00' },
+              { es: { name: 'Gold Label 18 años', desc: '' }, en: { name: 'Gold Label 18 Years', desc: '' }, price: '$200,000.00' },
+              { es: { name: 'Balancín Chivas Regal', desc: '' }, en: { name: 'Chivas Regal Bottle', desc: '' }, price: '$350,000.00' },
+              { es: { name: "Balancín Jack Daniel's", desc: '' }, en: { name: "Jack Daniel's Bottle", desc: '' }, price: '$350,000.00' },
+              { es: { name: 'Chivas Regal 25 años', desc: '' }, en: { name: 'Chivas Regal 25 Years', desc: '' }, price: '$400,000.00' },
+              { es: { name: 'Blue Label', desc: '' }, en: { name: 'Blue Label', desc: '' }, price: '$500,000.00' }
+            ]
+          },
+          {
+            id: 'tequilas',
+            es: 'Tequilas',
+            en: 'Tequilas',
+            items: [
+              { es: { name: 'Tequila Olmeca Chocolate', desc: '' }, en: { name: 'Olmeca Chocolate Tequila', desc: '' }, price: '$25,000.00' },
+              { es: { name: 'Tequila Olmeca Reposado', desc: '' }, en: { name: 'Olmeca Reposado Tequila', desc: '' }, price: '$25,000.00' },
+              { es: { name: 'Tequila Olmeca Altos', desc: '' }, en: { name: 'Olmeca Altos Tequila', desc: '' }, price: '$50,000.00' },
+              { es: { name: 'Tequila Rosso', desc: '' }, en: { name: 'Rosso Tequila', desc: '' }, price: '$60,000.00' },
+              { es: { name: 'Tequila Patrón', desc: '' }, en: { name: 'Patrón Tequila', desc: '' }, price: '$95,000.00' },
+              { es: { name: 'Tequila Don Julio Blanco', desc: '' }, en: { name: 'Don Julio Blanco Tequila', desc: '' }, price: '$100,000.00' },
+              { es: { name: 'Tequila Don Julio Reposado', desc: '' }, en: { name: 'Don Julio Reposado Tequila', desc: '' }, price: '$110,000.00' },
+              { es: { name: 'Tequila Clase Azul', desc: '' }, en: { name: 'Clase Azul Tequila', desc: '' }, price: '$500,000.00' }
+            ]
+          },
+          {
+            id: 'vodkas',
+            es: 'Vodkas, Ginebras y Otros Licores',
+            en: 'Vodkas, Gins & Other Spirits',
+            items: [
+              { es: { name: 'Brandy Napoleón 700 ml', desc: '' }, en: { name: 'Napoleón Brandy 700 ml', desc: '' }, price: '$20,000.00' },
+              { es: { name: 'London Gin Rose', desc: '' }, en: { name: 'London Gin Rose', desc: '' }, price: '$20,000.00' },
+              { es: { name: 'Metaxa', desc: '' }, en: { name: 'Metaxa', desc: '' }, price: '$20,000.00' },
+              { es: { name: 'ZOKO', desc: '' }, en: { name: 'ZOKO', desc: '' }, price: '$20,000.00' },
+              { es: { name: 'Brandy Napoleón 1 L', desc: '' }, en: { name: 'Napoleón Brandy 1 L', desc: '' }, price: '$22,000.00' },
+              { es: { name: 'Ruavieja', desc: '' }, en: { name: 'Ruavieja', desc: '' }, price: '$30,000.00' },
+              { es: { name: 'Vodka Absolut 700 ml', desc: '' }, en: { name: 'Absolut Vodka 700 ml', desc: '' }, price: '$32,000.00' },
+              { es: { name: 'Ginebra Tanqueray', desc: '' }, en: { name: 'Tanqueray Gin', desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Marcals', desc: '' }, en: { name: 'Marcals', desc: '' }, price: '$40,000.00' },
+              { es: { name: 'Vodka Absolut 1 L', desc: '' }, en: { name: 'Absolut Vodka 1 L', desc: '' }, price: '$45,000.00' }
+            ]
+          },
+          {
+            id: 'tabacos',
+            es: 'Tabacos y Cigarros',
+            en: 'Tobacco & Cigars',
+            items: [
+              { es: { name: 'H. Upmann s/ Filtro', desc: '' }, en: { name: 'H. Upmann (no filter)', desc: '' }, price: '$1,500.00' },
+              { es: { name: 'Mondeo', desc: '' }, en: { name: 'Mondeo', desc: '' }, price: '$2,000.00' },
+              { es: { name: 'Cigarro Dovel', desc: '' }, en: { name: 'Dovel Cigar', desc: '' }, price: '$2,200.00' },
+              { es: { name: 'H. Upmann', desc: '' }, en: { name: 'H. Upmann', desc: '' }, price: '$2,500.00' },
+              { es: { name: 'Popular Rojo', desc: '' }, en: { name: 'Popular Rojo', desc: '' }, price: '$2,500.00' }
+            ]
+          },
+          {
+            id: 'snacks',
+            es: 'Snacks, Confitería y Otros',
+            en: 'Snacks, Confectionery & Others',
+            items: [
+              { es: { name: 'Chicle', desc: '' }, en: { name: 'Chewing Gum', desc: '' }, price: '$200.00' },
+              { es: { name: 'Fosforera', desc: '' }, en: { name: 'Matchbox', desc: '' }, price: '$1,000.00' },
+              { es: { name: 'Pelly Besy Queso', desc: '' }, en: { name: 'Pelly Besy Cheese', desc: '' }, price: '$1,000.00' },
+              { es: { name: 'Pelly Paparita', desc: '' }, en: { name: 'Pelly Paparita', desc: '' }, price: '$1,000.00' }
+            ]
+          },
+          {
+            id: 'cristaleria',
+            es: 'Cristalería y Vasos',
+            en: 'Glassware & Glasses',
+            items: [
+              { es: { name: 'Vaso de Whisky', desc: '' }, en: { name: 'Whisky Glass', desc: '' }, price: '$3,000.00' },
+              { es: { name: 'Vaso 10.5 Oz', desc: '' }, en: { name: 'Glass 10.5 Oz', desc: '' }, price: '$3,420.00' },
+              { es: { name: 'Vaso 7.5 Oz', desc: '' }, en: { name: 'Glass 7.5 Oz', desc: '' }, price: '$4,000.00' }
+            ]
           }
         ]
       }
@@ -305,9 +486,57 @@
       render();
     }
 
-    function setCat(catId) {
+    function setCat(catId, groupId = null, scroll = true) {
       activeCat = catId;
+      activeGroup = groupId;
       render();
+
+      // Cerrar el collapse en móvil tras seleccionar
+      const navCollapse = document.getElementById('mainNav');
+      const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+      if (bsCollapse && navCollapse.classList.contains('show')) {
+        bsCollapse.hide();
+      }
+
+      // Scroll suave hasta la sección
+      if (scroll) {
+        const targetId = groupId ? `${catId}-${groupId}` : catId;
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // Refrescar scrollspy
+      refreshScrollSpy();
+    }
+
+    function refreshScrollSpy() {
+      const dataSpy = bootstrap.ScrollSpy.getInstance(document.body);
+      if (dataSpy) {
+        dataSpy.refresh();
+      } else {
+        new bootstrap.ScrollSpy(document.body, {
+          target: '#mainNav',
+          rootMargin: '0px 0px -60%',
+          smoothScroll: true
+        });
+      }
+    }
+
+    function renderItem(item) {
+      return `
+        <div class="card menu-card mb-2">
+          <div class="card-body d-flex justify-content-between align-items-start gap-3 py-2 px-3">
+            <div>
+              <div class="item-name">${item[lang].name}</div>
+              ${item[lang].desc ? `<div class="item-desc">${item[lang].desc}</div>` : ''}
+              ${item.tag ? `<span class="badge badge-veg mt-1">${item.tag[lang]}</span>` : ''}
+            </div>
+            <div class="price">${item.price}</div>
+          </div>
+        </div>
+      `;
     }
 
     function render() {
@@ -315,30 +544,63 @@
       document.getElementById('subtitle').textContent = UI[lang].subtitle;
       document.getElementById('footerText').textContent = UI[lang].footer;
 
+      // Navegación dentro del navbar
       const nav = document.getElementById('catNav');
-      nav.innerHTML = `<button class="${activeCat === 'all' ? 'active' : ''}" onclick="setCat('all')">${UI[lang].all}</button>` +
-        MENU_DATA.map(c =>
-          `<button class="${activeCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c[lang]}</button>`
-        ).join('');
+      nav.innerHTML =
+        `<li class="nav-item"><a class="nav-link ${activeCat === 'all' ? 'active' : ''}" href="#top" onclick="setCat('all', null, true); return false;">${UI[lang].all}</a></li>` +
+        MENU_DATA.map(c => {
+          if (c.groups) {
+            const isActiveCat = activeCat === c.id;
+            const dropdownItems = c.groups.map(g => {
+              const isActiveGroup = isActiveCat && activeGroup === g.id;
+              return `<li><a class="dropdown-item ${isActiveGroup ? 'active' : ''}" href="#${c.id}-${g.id}" onclick="setCat('${c.id}','${g.id}', true); return false;">${g[lang]}</a></li>`;
+            }).join('');
 
+            const allGroupActive = isActiveCat && !activeGroup;
+            return `
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle ${isActiveCat ? 'active' : ''}" href="#${c.id}" id="dropdown-${c.id}" role="button" data-bs-toggle="dropdown" aria-expanded="false">${c[lang]}</a>
+                <ul class="dropdown-menu" aria-labelledby="dropdown-${c.id}">
+                  <li><a class="dropdown-item ${allGroupActive ? 'active' : ''}" href="#${c.id}" onclick="setCat('${c.id}', null, true); return false;">${UI[lang].all}</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  ${dropdownItems}
+                </ul>
+              </li>
+            `;
+          }
+          return `<li class="nav-item"><a class="nav-link ${activeCat === c.id ? 'active' : ''}" href="#${c.id}" onclick="setCat('${c.id}', null, true); return false;">${c[lang]}</a></li>`;
+        }).join('');
+
+      // Contenido
       const container = document.getElementById('menuContainer');
       const cats = activeCat === 'all' ? MENU_DATA : MENU_DATA.filter(c => c.id === activeCat);
 
-      container.innerHTML = cats.map(c => `
-        <section>
-          <h2 class="section-title">${c[lang]}</h2>
-          ${c.items.map(item => `
-            <div class="card">
-              <div class="item-info">
-                <h3>${item[lang].name}</h3>
-                <p>${item[lang].desc}</p>
-                ${item.tag ? `<span class="badge">${item.tag[lang]}</span>` : ''}
-              </div>
-              <div class="price">${item.price}</div>
-            </div>
-          `).join('')}
-        </section>
-      `).join('');
+      container.innerHTML = cats.map(c => {
+        if (c.groups) {
+          const groupsToShow = activeGroup
+            ? c.groups.filter(g => g.id === activeGroup)
+            : c.groups;
+
+          return `
+            <section class="mb-4">
+              <h2 class="section-title mb-3" id="${c.id}">${c[lang]}</h2>
+              ${groupsToShow.map(g => `
+                <h3 class="group-title" id="${c.id}-${g.id}">${g[lang]}</h3>
+                ${g.items.map(renderItem).join('')}
+              `).join('')}
+            </section>
+          `;
+        }
+        return `
+          <section class="mb-4">
+            <h2 class="section-title mb-3" id="${c.id}">${c[lang]}</h2>
+            ${c.items.map(renderItem).join('')}
+          </section>
+        `;
+      }).join('');
+
+      // Refrescar scrollspy después de renderizar
+      refreshScrollSpy();
     }
 
     render();
